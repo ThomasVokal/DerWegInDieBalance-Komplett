@@ -350,6 +350,9 @@ html.menu-open { overflow: hidden; }
   .hero > #top { margin-top: auto; }
   .hero h1 { margin-top: 0; }
   .hero-bottom { margin-top: 0; padding-top: 20px; row-gap: 14px; }
+  /* Startbild am Handy 100px länger als der Bildschirm: Safari zeigt Inhalt auch hinter seiner schwebenden Leiste,
+     sonst bleibt dort ein heller Balken. Der Text bleibt über der Leiste. */
+  .hero, .hero--page { min-height: calc(100svh + 100px); padding-bottom: 100px; }
   .nav { display: none; } /* stattdessen Menü-Knopf und Vollbild-Menü */
   :root { --bar-h: 76px; }
   .menu-btn { display: grid; }
