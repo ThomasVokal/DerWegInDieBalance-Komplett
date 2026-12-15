@@ -82,8 +82,10 @@ if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Scroll
   // Startbild: Bild kommt zur Ruhe, Titel und Zeilen folgen. Beim Scrollen gleitet der Text schneller
   // nach oben als das Bild, das Bild bleibt zurück: Tiefe statt Folienwechsel.
   if ($('.hero-img')) {
-    gsap.from('.hero-img', { scale: 1.15, duration: 2.8, ease: 'power2.out' });
-    if (!touch) gsap.to('.hero-img', { yPercent: 22, ease: 'none', scrollTrigger: scrub('.hero', 'top top') });
+    // Fotos mit Menschen blenden nur ein: das Hineinzoomen würde sie beim Laden kurz anschneiden
+    gsap.from('.hero:not(.hero--person) .hero-img', { scale: 1.15, duration: 2.8, ease: 'power2.out' });
+    gsap.from('.hero--person .hero-img', { opacity: 0, duration: 1.6, ease: 'power2.out' });
+    if (!touch) gsap.to('.hero:not(.hero--still) .hero-img', { yPercent: 22, ease: 'none', scrollTrigger: scrub('.hero', 'top top') });
   }
   gsap.from('.header', { opacity: 0, y: -16, delay: 0.3 });
   lines($('.hero h1'), { delay: 0.4, stagger: 0.12 });
@@ -105,11 +107,15 @@ if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Scroll
   all('.head h2, .about h2, .lead, .footer-name').forEach(el => lines(el, { scrollTrigger: enter(el) }));
 
   // Bilder: der Rahmen steht fest und bündig, nur das Bild darin wandert langsamer als die Seite
-  if (!touch) all('.pic:not(.bleed)').forEach(pic => gsap.fromTo(pic.querySelector('img'),
+  if (!touch) all('.pic:not(.pic--person)').forEach(pic => gsap.fromTo(pic.querySelector('img'),
     { yPercent: -7, scale: 1.18 }, { yPercent: 7, scale: 1.18, ease: 'none', scrollTrigger: scrub(pic) }));
-  // Breite Fotos zoomen am unteren Rand verankert heraus, damit Herberts Füße nie abgeschnitten sind
-  if (!touch) all('.pic.bleed').forEach(pic => gsap.fromTo(pic.querySelector('img'),
-    { scale: 1.12, transformOrigin: '50% 100%' }, { scale: 1, ease: 'none', scrollTrigger: scrub(pic) }));
+  // Fotos mit Menschen zoomen nur heraus, verankert an der Kante, an der die Person liegt (Füße unten, Kopf oben),
+  // damit nie jemand abgeschnitten wird. Die Kante kommt aus object-position.
+  if (!touch) all('.pic--person').forEach(pic => {
+    const img = pic.querySelector('img');
+    gsap.fromTo(img, { scale: 1.12, transformOrigin: '50% ' + getComputedStyle(img).objectPosition.split(' ')[1] },
+      { scale: 1, ease: 'none', scrollTrigger: scrub(pic) });
+  });
 
   // Übrige Blöcke steigen leise nach (Rechtliches bleibt ruhig stehen)
   const up = all('.card > :not(.pic), .offers-end > *, .bio > *, .contact-list li, .contact-actions, .badges, .prose > :not(.lead), .facts, .next a, .form');

@@ -247,6 +247,8 @@ html.menu-open { overflow: hidden; }
 .about { background: var(--sand); }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; }
 .portrait { height: 100%; }
+/* schmale Laptops: der Textblock macht den Rahmen sonst so schmal, dass Herbert seitlich abgeschnitten wird */
+@media (min-width: 861px) and (max-width: 1100px) { .portrait { height: auto; aspect-ratio: 3 / 4; align-self: start; } }
 .about-text { padding: var(--space) var(--pad) var(--space) clamp(32px, 6vw, 110px); max-width: 50rem; }
 .about .lead { margin-top: clamp(20px, 2.4vw, 36px); }
 .bio { display: grid; gap: 18px; margin-top: clamp(28px, 3vw, 44px); }
@@ -264,7 +266,12 @@ html.menu-open { overflow: hidden; }
 .badges .seal { width: 128px; }
 
 /* ---------- Unterseiten ---------- */
-.hero--page { min-height: min(80svh, 820px); }
+.hero--page { min-height: 100svh; }
+/* Fotos mit Menschen im Startbild: das ganze Foto ist zu sehen, der Rest des Bereichs zeigt es weichgezeichnet */
+.hero--person { background: var(--ink); }
+.hero--person::after { content: ""; position: absolute; inset: -60px; z-index: -3; background: var(--bg) var(--bg-pos, 50% 50%) / cover; filter: blur(36px) brightness(.6); }
+.hero--person .hero-img { inset: 0 0 0 auto; width: auto; max-width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
 .hero--plain { min-height: 0; background: var(--ink); } /* ohne Foto: Impressum, Datenschutz */
 .page-title { margin-top: auto; padding-block: clamp(56px, 8vw, 120px) clamp(40px, 6vw, 80px); }
 .hero .page-title h1 { margin-top: 0; font-size: clamp(2.9rem, 6.4vw, 6rem); line-height: 1; hyphens: auto; }
@@ -353,6 +360,8 @@ html.menu-open { overflow: hidden; }
   /* Startbild am Handy 100px länger als der Bildschirm: Safari zeigt Inhalt auch hinter seiner schwebenden Leiste,
      sonst bleibt dort ein heller Balken. Der Text bleibt über der Leiste. */
   .hero, .hero--page { min-height: calc(100svh + 100px); padding-bottom: 100px; }
+  .hero--person .hero-img { inset: 0 0 auto; width: 100%; height: auto; max-width: none;
+    -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
   .nav { display: none; } /* stattdessen Menü-Knopf und Vollbild-Menü */
   :root { --bar-h: 76px; }
   .menu-btn { display: grid; }
