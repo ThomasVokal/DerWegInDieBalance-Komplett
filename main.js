@@ -105,8 +105,11 @@ if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Scroll
   all('.head h2, .about h2, .lead, .footer-name').forEach(el => lines(el, { scrollTrigger: enter(el) }));
 
   // Bilder: der Rahmen steht fest und bündig, nur das Bild darin wandert langsamer als die Seite
-  if (!touch) all('.pic').forEach(pic => gsap.fromTo(pic.querySelector('img'),
+  if (!touch) all('.pic:not(.bleed)').forEach(pic => gsap.fromTo(pic.querySelector('img'),
     { yPercent: -7, scale: 1.18 }, { yPercent: 7, scale: 1.18, ease: 'none', scrollTrigger: scrub(pic) }));
+  // Breite Fotos zoomen am unteren Rand verankert heraus, damit Herberts Füße nie abgeschnitten sind
+  if (!touch) all('.pic.bleed').forEach(pic => gsap.fromTo(pic.querySelector('img'),
+    { scale: 1.12, transformOrigin: '50% 100%' }, { scale: 1, ease: 'none', scrollTrigger: scrub(pic) }));
 
   // Übrige Blöcke steigen leise nach (Rechtliches bleibt ruhig stehen)
   const up = all('.card > :not(.pic), .offers-end > *, .bio > *, .contact-list li, .contact-actions, .badges, .prose > :not(.lead), .facts, .next a, .form');
