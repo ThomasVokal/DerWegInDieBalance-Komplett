@@ -85,6 +85,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 }
 /* Ausschnitt eher oben, damit die Steinspitze auf breiten Bildschirmen nicht abgeschnitten wird */
 .hero-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.hero-img--michaela { object-position: 50% 52%; }
+/* Desktop: KI-erweitertes Querformat, Michaela steht rechts neben dem Titel */
+@media (min-width: 861px) { .hero-img--michaela { object-position: 72% 50%; } }
 .hero::before { /* Abdunklung, damit weiße Schrift auf dem hellen Himmel lesbar bleibt */
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(rgba(18, 28, 36, .5), rgba(18, 28, 36, .2) 45%, rgba(18, 28, 36, .7));
