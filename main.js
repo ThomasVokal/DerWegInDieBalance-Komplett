@@ -18,11 +18,13 @@ if (menuBtn && menu) {
 
 // Kopfzeile: nach dem ersten Stück Scrollen heller Balken; beim Runterscrollen weg, beim Hochscrollen wieder da
 const bar = $('.bar');
+let holdBar = 0; // nach einem Sprung aus dem Menü bleibt die Kopfzeile stehen, statt beim Runterfahren zu verschwinden
 if (bar) {
   let lastY = scrollY;
   const onScroll = () => {
     const y = Math.max(scrollY, 0);
     bar.classList.toggle('is-solid', y > 40);
+    if (performance.now() < holdBar) { bar.classList.remove('is-hidden'); lastY = y; return; }
     if (Math.abs(y - lastY) < 6) return; // kleines Zittern ignorieren
     bar.classList.toggle('is-hidden', y > lastY && y > innerHeight * 0.5);
     lastY = y;
@@ -31,6 +33,19 @@ if (bar) {
   bar.addEventListener('focusin', () => bar.classList.remove('is-hidden'));
   onScroll();
 }
+
+// Klick auf eine Sprungmarke derselben Seite (z. B. „Mein Angebot“): Kopfzeile halten, Untermenü schließen
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href*="#"]');
+  if (!a || !a.hash || a.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) return;
+  holdBar = performance.now() + 2500;
+  const drop = a.closest('.drop');
+  if (drop) {
+    drop.classList.add('is-closed'); a.blur();
+    drop.addEventListener('mouseleave', () => drop.classList.remove('is-closed'), { once: true });
+  }
+});
+if (location.hash) holdBar = performance.now() + 2500; // Ankunft von einer Unterseite mit Sprungmarke
 
 // shortcut: Formular verschickt im Entwurf nichts, Versand (PHP bei world4you) kommt beim Go-live
 const form = $('.form');
@@ -59,16 +74,17 @@ if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Scroll
 
   // Sprungmarken auf derselben Seite (Menü, „Zum Inhalt springen“, index.html#angebot auf der Startseite) über den Smoother anfahren
   const page = url => url.pathname.replace(/index\.html$/, '');
+  const offset = el => parseFloat(getComputedStyle(el).scrollMarginTop) || 0; // gleicher Abstand wie beim nativen Sprung (scroll-margin-top)
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href*="#"]');
     const target = a && a.hash && page(a) === page(location) && document.querySelector(a.hash);
     if (!target || !smoother) return; // am Handy übernimmt der Browser den Sprung
     e.preventDefault();
-    smoother.scrollTo(a.hash === '#top' ? 0 : target, true, 'top top');
+    smoother.scrollTo(a.hash === '#top' ? 0 : target, true, `top ${offset(target)}px`);
     if (target.id === 'inhalt') target.focus({ preventScroll: true });
   });
   // Ankunft von einer Unterseite mit Sprungmarke, z. B. index.html#angebot
-  if (smoother && location.hash && $(location.hash)) addEventListener('load', () => smoother.scrollTo(location.hash, false, 'top top'));
+  if (smoother && location.hash && $(location.hash)) addEventListener('load', () => smoother.scrollTo(location.hash, false, `top ${offset($(location.hash))}px`));
 
   // Text fährt Zeile für Zeile hinter einer Maske hoch
   const lines = (el, vars) => SplitText.create(el, {
