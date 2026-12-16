@@ -291,9 +291,8 @@ html.menu-open { overflow: hidden; }
 .prose h3 { margin-top: 1.4em; font-size: 1.6rem; line-height: 1.2; }
 .prose > :first-child { margin-top: 0; }
 .prose .lead + * { margin-top: 1.4em; }
-/* Lange Texte lesen sich wie gesetzt statt wie ein Dokument: Initiale, Goldstrich über Zwischentiteln,
+/* Lange Texte lesen sich wie gesetzt statt wie ein Dokument: Goldstrich über Zwischentiteln,
    ein Kernsatz als Zitat. Klassische Buchtypografie, keine Effekte. */
-.prose:not(.prose--wide) .lead + p::first-letter { float: left; margin: .1em .14em 0 0; font: 400 4.3em/.78 var(--serif); color: var(--gold); }
 .prose h2::before { content: ""; display: block; width: 44px; height: 1px; margin-bottom: .55em; background: var(--gold); }
 .prose .pull { margin-block: 1.8em; padding-left: clamp(20px, 2.4vw, 36px); border-left: 1px solid var(--gold); font: italic 400 clamp(1.45rem, 2.2vw, 2rem)/1.32 var(--serif); }
 .prose .pull + * { margin-top: 0; }
