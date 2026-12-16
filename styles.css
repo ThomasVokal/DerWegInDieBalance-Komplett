@@ -16,8 +16,8 @@
 .ohne-michaela { display: none; }
 
 :root {
-  --paper: #f7f4ef;
-  --sand: #ebe5d9;
+  --paper: #f1ebe0; /* warmes Leinen statt fast Weiß */
+  --sand: #dde2d3; /* gedämpftes Salbei für abgesetzte Bereiche, aus den Grüntönen der Fotos */
   --ink: #1e2a32;
   --muted: #56626a;
   --line: rgba(30, 42, 50, .18);
@@ -102,7 +102,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
   color: #fff; transition: transform .4s cubic-bezier(.2, .7, .2, 1), background-color .3s ease, color .3s ease, box-shadow .3s ease;
 }
 .bar.is-solid {
-  background: rgba(247, 244, 239, .9); color: var(--ink);
+  background: rgba(241, 235, 224, .92); color: var(--ink);
   -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
   box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(18, 28, 36, .06);
 }
