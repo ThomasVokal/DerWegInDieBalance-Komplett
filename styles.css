@@ -355,12 +355,11 @@ html.menu-open { overflow: hidden; }
   /* Startbild am Handy 100px länger als der Bildschirm: Safari zeigt Inhalt auch hinter seiner schwebenden Leiste,
      sonst bleibt dort ein heller Balken. Der Text bleibt über der Leiste. */
   .hero, .hero--page { min-height: calc(100svh + 100px); padding-bottom: 100px; }
-  /* Fotos mit Menschen passen hochkant nicht ganz in den Rahmen: das ganze Foto oben, es läuft weich ins Dunkle aus */
-  .hero--person { min-height: 0; padding-bottom: 0; background: var(--ink); }
-  /* Foto im Fluss statt dahinter: der Titel steht direkt darunter, keine leere Fläche */
-  .hero--person .hero-img { position: relative; inset: auto; margin-top: calc(var(--bar-h) * -1); width: 100%; height: auto; aspect-ratio: 3 / 4; /* Herbert (quer) gleich groß wie Michaela (hoch), er passt im Ausschnitt ganz hinein */
-    -webkit-mask-image: linear-gradient(#000 82%, transparent);
-    mask-image: linear-gradient(#000 82%, transparent); }
+  /* Fotos mit Menschen passen hochkant nicht ganz in den Rahmen: Foto oben in 2:3, darin ist die Person ganz zu sehen.
+     Es läuft unten ins Dunkle aus, der Titel liegt wie auf den anderen Seiten darüber. */
+  .hero--person { background: var(--ink); }
+  .hero--person .hero-img { inset: 0 0 auto; height: auto; aspect-ratio: 2 / 3;
+    -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
   .nav { display: none; } /* stattdessen Menü-Knopf und Vollbild-Menü */
   :root { --bar-h: 76px; }
   .menu-btn { display: grid; }
