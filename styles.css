@@ -88,6 +88,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .hero-img--michaela { object-position: 50% 52%; }
 /* Desktop: KI-erweitertes Querformat, Michaela steht rechts neben dem Titel */
 @media (min-width: 861px) { .hero-img--michaela { object-position: 72% 50%; } }
+/* Herbert: eigene KI-erweiterte Fassungen für Desktop (quer) und Handy (2:3), gleich groß wie Michaela */
+.hero-img--herbert { object-position: 50% 50%; }
+@media (min-width: 861px) { .hero-img--herbert { object-position: 72% 100%; } }
 .hero::before { /* Abdunklung, damit weiße Schrift auf dem hellen Himmel lesbar bleibt */
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(rgba(18, 28, 36, .5), rgba(18, 28, 36, .2) 45%, rgba(18, 28, 36, .7));
