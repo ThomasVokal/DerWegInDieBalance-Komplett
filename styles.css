@@ -291,7 +291,14 @@ html.menu-open { overflow: hidden; }
 .prose h3 { margin-top: 1.4em; font-size: 1.6rem; line-height: 1.2; }
 .prose > :first-child { margin-top: 0; }
 .prose .lead + * { margin-top: 1.4em; }
-.points li { padding-block: 16px; border-top: 1px solid var(--line); }
+/* Lange Texte lesen sich wie gesetzt statt wie ein Dokument: Initiale, Goldstrich über Zwischentiteln,
+   ein Kernsatz als Zitat. Klassische Buchtypografie, keine Effekte. */
+.prose:not(.prose--wide) .lead + p::first-letter { float: left; margin: .1em .14em 0 0; font: 400 4.3em/.78 var(--serif); color: var(--gold); }
+.prose h2::before { content: ""; display: block; width: 44px; height: 1px; margin-bottom: .55em; background: var(--gold); }
+.prose .pull { margin-block: 1.8em; padding-left: clamp(20px, 2.4vw, 36px); border-left: 1px solid var(--gold); font: italic 400 clamp(1.45rem, 2.2vw, 2rem)/1.32 var(--serif); }
+.prose .pull + * { margin-top: 0; }
+.points li { position: relative; padding: 16px 0 16px 30px; border-top: 1px solid var(--line); }
+.points li::before { content: ""; position: absolute; left: 0; top: 31px; width: 16px; height: 1px; background: var(--gold); }
 .points li:last-child { border-bottom: 1px solid var(--line); }
 .points strong { display: block; margin-bottom: 4px; font: 400 1.4rem/1.25 var(--serif); }
 .note { padding: 20px 24px; border-left: 2px solid var(--gold); background: var(--sand); color: var(--muted); font-size: .9375rem; }
@@ -327,6 +334,8 @@ html.menu-open { overflow: hidden; }
 
 /* Über-uns-Seiten: Porträt neben dem Text */
 .facts-pic { grid-column: 9 / 13; align-self: start; aspect-ratio: 4 / 5; }
+/* Porträt und Terminkasten wandern am Desktop beim Lesen mit (mit ScrollSmoother übernimmt main.js das) */
+@media (min-width: 861px) { .facts, .facts-pic { position: sticky; top: 104px; } }
 .prose .sign { margin-top: 1.6em; }
 .about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 /* Kontaktseite: Kontaktwege links, Formular rechts */

@@ -86,6 +86,13 @@ if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Scroll
   // Ankunft von einer Unterseite mit Sprungmarke, z. B. index.html#angebot
   if (smoother && location.hash && $(location.hash)) addEventListener('load', () => smoother.scrollTo(location.hash, false, `top ${offset($(location.hash))}px`));
 
+  // Porträt und Terminkasten neben langen Texten wandern mit (CSS-sticky greift im ScrollSmoother nicht)
+  if (smoother) ScrollTrigger.matchMedia({ '(min-width: 861px)': () => all('.facts, .facts-pic').forEach(el => {
+    const text = el.parentElement.querySelector('.prose');
+    if (text && text.offsetHeight > el.offsetHeight) ScrollTrigger.create({ trigger: el, start: 'top 104px', endTrigger: text,
+      end: () => `bottom ${104 + el.offsetHeight}px`, pin: true, pinSpacing: false });
+  }) });
+
   // Text fährt Zeile für Zeile hinter einer Maske hoch
   const lines = (el, vars) => SplitText.create(el, {
     type: 'lines', mask: 'lines', linesClass: 'line', autoSplit: true,
