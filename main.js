@@ -98,8 +98,10 @@ if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Scroll
   // Startbild: Bild kommt zur Ruhe, Titel und Zeilen folgen. Beim Scrollen gleitet der Text schneller
   // nach oben als das Bild, das Bild bleibt zurück: Tiefe statt Folienwechsel.
   if ($('.hero-img')) {
-    // Fotos mit Menschen blenden nur ein: das Hineinzoomen würde sie beim Laden kurz anschneiden
-    gsap.from('.hero:not(.hero--person) .hero-img', { scale: 1.15, duration: 2.8, ease: 'power2.out' });
+    // Fotos mit Menschen blenden nur ein: das Hineinzoomen würde sie beim Laden kurz anschneiden.
+    // Sonst zoomt das Bild von der Kante aus, an der es ausgerichtet ist (object-position), z. B. Kopf oben bei 0 %.
+    gsap.from('.hero:not(.hero--person) .hero-img', { scale: 1.15, duration: 2.8, ease: 'power2.out',
+      transformOrigin: (i, img) => '50% ' + getComputedStyle(img).objectPosition.split(' ')[1] });
     gsap.from('.hero--person .hero-img', { opacity: 0, duration: 1.6, ease: 'power2.out' });
     if (!touch) gsap.to('.hero:not(.hero--still) .hero-img', { yPercent: 22, ease: 'none', scrollTrigger: scrub('.hero', 'top top') });
   }
