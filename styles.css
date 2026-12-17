@@ -9,10 +9,10 @@
 @font-face { font-family: "Inter Tight"; font-weight: 500; font-display: swap; src: url(assets/fonts/inter-tight-latin-500-normal.woff2) format("woff2"); }
 @font-face { font-family: "Inter Tight"; font-weight: 600; font-display: swap; src: url(assets/fonts/inter-tight-latin-600-normal.woff2) format("woff2"); }
 
-/* Michaela ausblenden: die zwei Zeilen unten einkommentieren. Aus dem Menü „Über uns“ wird dann wieder „Über mich“.
+/* Michaela ausgeblendet (Wunsch Herbert, bis ihre Seite aktiviert wird). Zum Einblenden die zwei Zeilen darunter auskommentieren, dann heißt das Menü wieder „Über uns“.
    Die Seite michaela.html bleibt per direktem Link erreichbar. */
-/* .michaela { display: none !important; } */
-/* .ohne-michaela { display: revert !important; } */
+.michaela { display: none !important; }
+.ohne-michaela { display: revert !important; }
 .ohne-michaela { display: none; }
 
 :root {
